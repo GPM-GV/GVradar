@@ -97,12 +97,13 @@ def add_csu_fhc(self):
                                                   units='Unitless', long_name='No TEMP Winter Hydrometeor ID',
                                                   standard_name='no TEMP Winter Hydrometeor ID',
                                                   dz_field='CZ')
-
+        print('    DEBUG: Adding FW field to radar...')
         self.radar = cm.add_field_to_radar_object(fw, self.radar, field_name = 'FW',
                                                   units='Unitless', long_name='Winter Hydrometeor ID',
                                                   standard_name='Winter Hydrometeor ID',
                                                   dz_field='CZ')                            
 
+        print('    DEBUG: Winter HID complete!')
     return self.radar
 # ***************************************************************************************
 
