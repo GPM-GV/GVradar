@@ -167,6 +167,12 @@ class PlottingCache:
             return {"data": rc, "units": "mm/h",
                     "long_name": "HIDRO Rainfall Rate", "_FillValue": -32767.0,
                     "standard_name": "HIDRO Rainfall Rate"}
+        if field_name == "RT":
+            rt = radar.fields["RT"]["data"].copy()
+            rt[rt < 0.01] = np.nan
+            return {"data": rt, "units": "mm/h",
+                    "long_name": "Tropical HIDRO Rainfall Rate", "_FillValue": -32767.0,
+                    "standard_name": "Tropical HIDRO Rainfall Rate"}                    
         if field_name == "RP":
             rp = radar.fields["RP"]["data"].copy()
             rp[rp < 0.01] = np.nan
