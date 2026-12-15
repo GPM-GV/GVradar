@@ -717,6 +717,8 @@ def get_field_info(radar, field):
 
         'RC': {'units': 'HIDRO Rain Rate [mm/hr]', 'vmin': 1e-2, 'vmax': 3e2, 'Nbins': 0,
                'title': 'HIDRO Rain Rate [mm/hr]', 'cmap': check_cm('RefDiff'), 'norm': None},
+        'RT': {'units': 'Tropical HIDRO Rain Rate [mm/hr]', 'vmin': 1e-2, 'vmax': 3e2, 'Nbins': 0,
+               'title': 'Tropical HIDRO Rain Rate [mm/hr]', 'cmap': check_cm('RefDiff'), 'norm': None},               
         'RP': {'units': 'PolZR Rain Rate [mm/hr]', 'vmin': 1e-2, 'vmax': 3e2, 'Nbins': 0,
                'title': 'PolZR Rain Rate [mm/hr]', 'cmap': check_cm('RefDiff'), 'norm': None},
         'RA': {'units': 'Attenuation Rain Rate [mm/hr]', 'vmin': 1e-2, 'vmax': 3e2, 'Nbins': 0,
@@ -997,7 +999,7 @@ def plot_fields_PPI(
         if Nbins > 0:
             cmap = discrete_cmap(Nbins, base_cmap=cmap)
 
-        if field in ("RC", "RP", "RA"):
+        if field in ("RC", "RP", "RA", "RT"):
             processed = _cache.get_processed_field(radar, field)
             plot_name = f"{field}_plot"
             radar.add_field(plot_name, processed, replace_existing=True)
