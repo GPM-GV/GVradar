@@ -59,15 +59,20 @@ def add_csu_fhc(self):
         print('    Add Winter HID field to radar...')
 
         if self.scan_type == 'PPI':
+            print('    DEBUG: Calculating azimuths and SNR...')
             azimuths = self.radar.azimuth['data']
             sn = pyart.retrieve.simple_moment_calculations.calculate_snr_from_reflectivity(self.radar,refl_field='CZ',toa=15000.0)
             sndat = sn['data'][:]
             self.radar = cm.add_field_to_radar_object(sndat,self.radar,field_name='SN',dz_field='CZ')
             sndat = np.ma.masked_array(sndat)
             nsect = 36
+            print('    DEBUG: SNR calculation complete')
         
         rheights = self.radar_z/1000.
         minRH = 0.5
+        
+        print(f'    DEBUG: rheights shape = {rheights.shape}')
+        print(f'    DEBUG: dz shape = {self.dz.shape}')
 
         if self.scan_type == 'RHI':
            fw = csu_fhc.run_winter(dz=self.dz, zdr=self.dr, kdp=self.kd, rho=self.rh, 
