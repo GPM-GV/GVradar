@@ -83,7 +83,7 @@ def add_csu_fhc(self):
         else:
             fw = csu_fhc.run_winter(dz=self.dz, zdr=self.dr, kdp=self.kd, rho=self.rh, azimuths=azimuths,
                                     expected_ML=self.expected_ML, T = self.radar_T, heights = rheights, 
-                                    nsect=nsect, scan_type = self.scan_type, verbose = False, 
+                                    nsect=nsect, scan_type = self.scan_type, verbose = True, 
                                     use_temp = True, band=self.radar_band, minRH=minRH,
                                     return_scores=False ,sn_thresh=self.snthresh, sn=sndat)
             if self.no_temp:
